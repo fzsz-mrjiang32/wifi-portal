@@ -1,0 +1,12 @@
+{
+  "name": "wifi-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "上网认证系统（Portal）静态前端 —— 界面与网关原版一致，仅把认证请求改到可配置的放行接口",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/preview.mjs",
+    "deploy": "wrangler pages deploy . --project-name=wifi-portal"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>上网认证系统</title>
+<script>
+/* 根路径入口：保留代理注入的 ip/mac/url，补上 tabs 后交给门户主文档 */
+(function () {
+  var s = location.search.replace(/^\?/, ''), p = {};
+  s.split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); p[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1)); });
+  if (!p.tabs) p.tabs = 'pwd';
+  var to = '/ac_portal/default/pc.html?' + Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/ac_portal/default/pc.html?tabs=pwd"></noscript>
+</head>
+<body></body>
+</html>

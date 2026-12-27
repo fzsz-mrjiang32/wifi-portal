@@ -1,0 +1,16 @@
+# Pages 侧只需要这些；跨域放行由你的认证主机自己回 CORS 头
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+
+/ac_portal/default/pc.html
+  Cache-Control: no-store, max-age=0
+
+/js/portal.config.js
+/js/portal-login.js
+  Cache-Control: no-store, max-age=0
+
+/ac_portal/share/*
+  Cache-Control: public, max-age=86400
